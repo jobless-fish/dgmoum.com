@@ -151,7 +151,7 @@
       f.innerHTML = `<div class="wrap"><div class="vfgrid">
         <div class="vfbrand"><img src="${ROOT}assets/logo.png" alt="DGMU" width="110" height="38"><p>${esc(DG.t("footDesc"))}</p></div>
         ${["img", "doc", "form"].map(c => `<div><h4>${esc(DG.cat(c))}</h4><ul>${pick(c).map(t => `<li><a href="${DG.href(t.id)}">${esc(DG.name(t))}</a></li>`).join("")}</ul></div>`).join("")}
-        <div><h4>${DG.t("footNav")}</h4><ul><li><a href="${ROOT}about/">${DG.t("about")}</a></li><li><a href="#">${DG.t("privacy")}</a></li><li><a href="#">${DG.t("terms")}</a></li><li><a href="#">${DG.t("contact")}</a></li><li><a href="${ROOT}about/#suggest">${DG.t("suggest")}</a></li><li><a ${adAttr()}>${DG.t("adInq")}</a></li></ul></div>
+        <div><h4>${DG.t("footNav")}</h4><ul><li><a href="${ROOT}about/">${DG.t("about")}</a></li><li><a href="${ROOT}privacy/">${DG.t("privacy")}</a></li><li><a href="#">${DG.t("terms")}</a></li><li><a href="#">${DG.t("contact")}</a></li><li><a href="${ROOT}about/#suggest">${DG.t("suggest")}</a></li><li><a ${adAttr()}>${DG.t("adInq")}</a></li></ul></div>
       </div><div class="vfbot"><span>© ${new Date().getFullYear()} 도구모음 DGMU · dgmoum.com · ${esc(DG.t("copy"))}</span><span class="stripe"><i style="background:#ffe600"></i><i style="background:#ff5a0a"></i><i style="background:#3a302c;box-shadow:inset 0 0 0 1px #555"></i></span></div></div>`;
     }
   }
