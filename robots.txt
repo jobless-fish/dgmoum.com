@@ -3,4 +3,64 @@ Allow: /
 Disallow: /proto/
 Disallow: /library/tools/
 
+User-agent: GPTBot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /proto/
+Disallow: /library/tools/
+
 Sitemap: https://dgmoum.com/sitemap.xml
