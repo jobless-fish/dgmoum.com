@@ -10,6 +10,10 @@
      텔레그램: "https://t.me/아이디"
      카카오톡 오픈채팅: "https://open.kakao.com/o/코드" */
   const AD_CONTACT = "";
+  /* 구글 애드센스 — 광고 단위(디스플레이)를 만들면 나오는 data-ad-slot 숫자를 아래에 넣으면 도구 아래 고정 광고가 켜져요.
+     비워 두면 고정 광고는 그리지 않고, 애드센스 자동 광고만 동작해요. */
+  const AD_CLIENT = "ca-pub-8584511763720651";
+  const AD_SLOT = "";
   /* 도구 제안 받는 서버 주소 (suggest-worker를 배포하고 받은 주소, 예: "https://dgmu-suggest.아이디.workers.dev")
      제안 글은 운영자의 비공개 GitHub 저장소 md 파일에 쌓여요. 비워 두면 폼에 '준비 중'이라고 떠요. */
   const SUGGEST_API = "";
@@ -151,7 +155,7 @@
       f.innerHTML = `<div class="wrap"><div class="vfgrid">
         <div class="vfbrand"><img src="${ROOT}assets/logo.png" alt="DGMU" width="110" height="38"><p>${esc(DG.t("footDesc"))}</p></div>
         ${["img", "doc", "form"].map(c => `<div><h4>${esc(DG.cat(c))}</h4><ul>${pick(c).map(t => `<li><a href="${DG.href(t.id)}">${esc(DG.name(t))}</a></li>`).join("")}</ul></div>`).join("")}
-        <div><h4>${DG.t("footNav")}</h4><ul><li><a href="${ROOT}about/">${DG.t("about")}</a></li><li><a href="${ROOT}privacy/">${DG.t("privacy")}</a></li><li><a href="#">${DG.t("terms")}</a></li><li><a href="#">${DG.t("contact")}</a></li><li><a href="${ROOT}about/#suggest">${DG.t("suggest")}</a></li><li><a ${adAttr()}>${DG.t("adInq")}</a></li></ul></div>
+        <div><h4>${DG.t("footNav")}</h4><ul><li><a href="${ROOT}about/">${DG.t("about")}</a></li><li><a href="${ROOT}privacy/">${DG.t("privacy")}</a></li><li><a href="#">${DG.t("terms")}</a></li><li><a href="#">${DG.t("contact")}</a></li><li><a href="${ROOT}about/#suggest">${DG.t("suggest")}</a></li></ul></div>
       </div><div class="vfbot"><span>© ${new Date().getFullYear()} 도구모음 DGMU · dgmoum.com · ${esc(DG.t("copy"))}</span><span class="stripe"><i style="background:#ffe600"></i><i style="background:#ff5a0a"></i><i style="background:#3a302c;box-shadow:inset 0 0 0 1px #555"></i></span></div></div>`;
     }
   }
@@ -241,12 +245,17 @@
       ? `href="${esc(AD_CONTACT)}" target="_blank" rel="noopener" data-ad-inq`
       : `href="#" data-ad-inq data-ad-off`;
   }
+  // 고정 광고: 도구 본문·관련 도구 아래, 푸터 위. 편집기 화면(사진보정·컷편집)과 인쇄에서는 빼요.
   function paintAds() {
-    document.querySelectorAll(".ad-slot").forEach(el => {
-      if (el.children.length && !el.querySelector(".ad-ph")) return; // 진짜 광고가 들어 있어요
-      el.classList.add("is-empty");
-      el.innerHTML = `<div class="ad-ph"><span>${esc(DG.t("adSpace"))}</span><a class="ad-ask" ${adAttr()}>${esc(DG.t("adInq"))}</a></div>`;
-    });
+    document.querySelectorAll(".ad-slot").forEach(el => { el.innerHTML = ""; });
+    if (!AD_SLOT || document.getElementById("dgAd")) return;
+    if (!document.querySelector(".tool-head") || /\/tools\/(photo-edit|video-edit)\//.test(location.pathname)) return;
+    const foot = document.getElementById("foot"); if (!foot) return;
+    const box = document.createElement("aside");
+    box.id = "dgAd"; box.className = "dg-ad wrap"; box.setAttribute("aria-label", DG.t("ad"));
+    box.innerHTML = `<span class="dg-ad-label">${esc(DG.t("ad"))}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    foot.before(box);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   }
   // 연락처가 정해지기 전에는 눌러도 이동하지 않고 안내만 잠깐 보여요
   document.addEventListener("click", e => {
@@ -258,6 +267,6 @@
   });
   DG.adContact = AD_CONTACT; DG.suggestApi = SUGGEST_API; DG.adAttr = () => adAttr();
 
-  const start = () => { renderShell(); applyText(); renderToolPage(); DG.paintStars(); paintAds(); DG.onLang(() => paintAds()); };
+  const start = () => { renderShell(); applyText(); renderToolPage(); DG.paintStars(); paintAds(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
