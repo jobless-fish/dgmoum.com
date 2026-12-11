@@ -816,7 +816,6 @@ body.has-site-top { --site-top: 64px; }
 .tool-guide .guide-intro { max-width: 820px; margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink); }
 .tool-guide .stp h3 { font-size: 15.5px; line-height: 1.45; }
 .tool-guide .faq { max-width: 820px; margin: 14px 0 0; }
-html[lang="en"] .tool-guide { display: none; }
 body.studio-standard > .tool-guide {
   width: calc(100% - 146px);
   max-width: 1308px;

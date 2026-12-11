@@ -219,8 +219,8 @@
     let more = document.getElementById("toolMore");
     if (!more) { more = document.createElement("section"); more.id = "toolMore"; more.className = "tool-more wrap"; (document.getElementById("foot") || document.body.lastElementChild).before(more); }
     const rel = DG.tools().filter(x => x.cat === t.cat && x.id !== t.id).slice(0, 8);
-    // 페이지에 직접 쓴 한국어 안내(#toolGuide)가 있으면 일반 사용 방법·FAQ는 빼고 관련 도구만 보여 줘요
-    const ownGuide = lang === "ko" && document.getElementById("toolGuide");
+    // 페이지에 직접 쓴 안내(#toolGuide)가 있으면 일반 사용 방법·FAQ는 빼고 관련 도구만 보여 줘요
+    const ownGuide = !!document.getElementById("toolGuide");
     const card = x => `<div class="vtw"><a class="vtool" href="${DG.href(x.id)}" style="--c:${DG.color(x.cat)}"><span class="ic">${DG.icon(x.id)}</span><div><b>${esc(DG.name(x))}</b><span>${esc(DG.desc(x))}</span></div></a>${DG.star(x.id)}</div>`;
     more.innerHTML = (ownGuide ? "" : `<div class="vsec"><div class="sh"><h2>${esc(lang === "ko" ? DG.name(t) + " " + DG.t("howTo") : DG.t("howTo"))}</h2></div>
         <div class="steps">${[1, 2, 3].map(i => `<div class="stp"><h3>${esc(DG.t("s" + i + "t"))}</h3><p>${esc(DG.t("s" + i + "d"))}</p></div>`).join("")}</div></div>
