@@ -54,6 +54,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR코드 만들기","url":"https://dgmoum.com/tools/qr-code/","description":"링크, 와이파이, 연락처, 문자, 이메일 QR코드 무료 생성. 색, 점 모양, 가운데 로고 넣기, PNG·SVG 저장. 만료 없는 정적 QR.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"도구모음","url":"https://dgmoum.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"도구모음","item":"https://dgmoum.com/"},{"@type":"ListItem","position":2,"name":"전체 도구","item":"https://dgmoum.com/library/"},{"@type":"ListItem","position":3,"name":"QR코드 만들기","item":"https://dgmoum.com/tools/qr-code/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"만든 QR코드에 유효기간이 있나요?","acceptedAnswer":{"@type":"Answer","text":"없어요. 내용이 QR 안에 직접 들어가서 중간 서버나 단축 주소를 거치지 않아요. 다만 링크 QR은 그 링크의 페이지가 없어지면 열리지 않아요."}},{"@type":"Question","name":"와이파이 QR은 어떻게 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"와이파이 이름, 비밀번호, 보안 방식을 적으면 돼요. 손님이 휴대폰 카메라로 찍으면 비밀번호를 치지 않고 바로 연결돼요. 가게 카운터나 숙소에 붙여두기 좋아요."}},{"@type":"Question","name":"가운데 로고를 넣어도 잘 찍히나요?","acceptedAnswer":{"@type":"Answer","text":"로고를 넣으면 가려진 부분을 복구할 수 있게 오류 보정을 가장 높게 맞춰요. 그래도 로고가 너무 크거나 점 색과 바탕 색 차이가 작으면 안 찍힐 수 있으니, 저장 전에 꼭 한 번 찍어 보세요."}},{"@type":"Question","name":"인쇄용으로는 PNG와 SVG 중 무엇이 좋나요?","acceptedAnswer":{"@type":"Answer","text":"명함이나 현수막처럼 크게 키워서 인쇄한다면 SVG가 좋아요. 크기를 키워도 깨지지 않아요. 화면이나 SNS에 올릴 때는 PNG면 충분해요."}},{"@type":"Question","name":"내용이 길면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"글이 길수록 QR 점이 촘촘해져서 찍기 어려워져요. 긴 글은 웹페이지에 올리고 그 링크를 QR로 만드는 편이 좋아요."}}]}</script>
 <!-- seo:end -->
 <!-- ads:start -->
 <meta name="google-adsense-account" content="ca-pub-8584511763720651">
@@ -186,6 +187,12 @@
     </aside>
   </div>
 </main>
+
+<section id="toolGuide" class="tool-more tool-guide wrap" lang="ko" aria-label="QR코드 만들기 안내">
+  <div class="vsec"><div class="sh"><h2>QR코드 만들기 소개</h2></div><p class="guide-intro">링크, 와이파이, 연락처, 문자, 이메일, 일반 텍스트를 QR코드로 만드는 도구예요. 내용을 적는 대로 QR이 바로 바뀌고, 점 색과 바탕 색, 네모나 동그라미 점 모양, 가운데 로고까지 넣을 수 있어요. 내용이 QR 안에 그대로 들어가는 방식이라 중간 서버를 거치지 않고, 그래서 시간이 지나도 만료되지 않아요. 화면용 PNG부터 현수막에 쓸 SVG까지 저장할 수 있어요.</p></div>
+  <div class="vsec"><div class="sh"><h2>QR코드 만들기 사용 방법</h2></div><div class="steps"><div class="stp"><h3>만들 종류를 고르세요</h3><p>링크, 와이파이, 연락처, 문자, 이메일, 텍스트 중에 고를 수 있어요.</p></div><div class="stp"><h3>내용을 적으세요</h3><p>링크는 https:// 를 빼고 적어도 자동으로 붙어요.</p></div><div class="stp"><h3>점 색, 바탕 색, 점 모양을 고르고, 필요하면 가운데 로고 이미지를 넣으세요</h3></div><div class="stp"><h3>저장 형식을 고르세요</h3><p>PNG는 512px(화면용), 1024px(보통), 2048px(인쇄용) 중에 고르고, 크게 인쇄할 거라면 SVG를 고르세요.</p></div><div class="stp"><h3>저장하기 전에 휴대폰 카메라로 한 번 찍어서 제대로 열리는지 확인하세요</h3></div></div></div>
+  <div class="vsec"><div class="sh"><h2>자주 묻는 질문</h2></div><div class="faq"><details><summary>만든 QR코드에 유효기간이 있나요?</summary><p>없어요. 내용이 QR 안에 직접 들어가서 중간 서버나 단축 주소를 거치지 않아요. 다만 링크 QR은 그 링크의 페이지가 없어지면 열리지 않아요.</p></details><details><summary>와이파이 QR은 어떻게 쓰나요?</summary><p>와이파이 이름, 비밀번호, 보안 방식을 적으면 돼요. 손님이 휴대폰 카메라로 찍으면 비밀번호를 치지 않고 바로 연결돼요. 가게 카운터나 숙소에 붙여두기 좋아요.</p></details><details><summary>가운데 로고를 넣어도 잘 찍히나요?</summary><p>로고를 넣으면 가려진 부분을 복구할 수 있게 오류 보정을 가장 높게 맞춰요. 그래도 로고가 너무 크거나 점 색과 바탕 색 차이가 작으면 안 찍힐 수 있으니, 저장 전에 꼭 한 번 찍어 보세요.</p></details><details><summary>인쇄용으로는 PNG와 SVG 중 무엇이 좋나요?</summary><p>명함이나 현수막처럼 크게 키워서 인쇄한다면 SVG가 좋아요. 크기를 키워도 깨지지 않아요. 화면이나 SNS에 올릴 때는 PNG면 충분해요.</p></details><details><summary>내용이 길면 어떻게 되나요?</summary><p>글이 길수록 QR 점이 촘촘해져서 찍기 어려워져요. 긴 글은 웹페이지에 올리고 그 링크를 QR로 만드는 편이 좋아요.</p></details></div></div>
+</section>
 
 <footer id="foot"></footer>
 

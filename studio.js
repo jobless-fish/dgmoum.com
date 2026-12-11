@@ -155,7 +155,7 @@
       const details = document.createElement("details");
       details.className = "studio-help";
       const summary = document.createElement("summary");
-      summary.textContent = "사용 방법 · 자주 묻는 질문 · 관련 도구";
+      summary.textContent = document.getElementById("toolGuide") ? "관련 도구" : "사용 방법 · 자주 묻는 질문 · 관련 도구";
       help.before(details);
       details.append(summary, help);
     }
